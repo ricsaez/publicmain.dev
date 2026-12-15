@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { SignInButton } from "@/components/AuthButtons";
 import { getSession } from "@/lib/session";
 import "./globals.css";
+
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   title: "publicmain",
@@ -12,9 +16,10 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();
   return (
-    <html lang="en">
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <header>
+          <div className="inner">
           <Link href="/" className="brand">publicmain</Link>
           <nav>
             {session ? (
@@ -30,6 +35,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </>
             )}
           </nav>
+          </div>
         </header>
         {children}
       </body>

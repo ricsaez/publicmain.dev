@@ -27,7 +27,7 @@ export function Bar({
         if (!disabled && value.trim()) onSend();
       }}
     >
-      <div className="row">
+      <div className="composer">
         <textarea
           ref={ref}
           rows={1}
@@ -46,7 +46,7 @@ export function Bar({
             }
           }}
         />
-        <button disabled={disabled || !value.trim()}>Send</button>
+        <button aria-label="Send" disabled={disabled || !value.trim()}>↑</button>
       </div>
       {children}
     </form>
