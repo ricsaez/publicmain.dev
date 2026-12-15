@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { SignOutButton } from "@/components/AuthButtons";
+import { DeleteAccount } from "@/components/DeleteAccount";
 import { KeyForm } from "@/components/KeyForm";
 import { ModelForm } from "@/components/ModelForm";
 import { getSession } from "@/lib/session";
@@ -26,6 +28,11 @@ export default async function SettingsPage() {
         <p>Signed in as {session.user.email}</p>
         <SignOutButton />
       </section>
+      <section className="setting">
+        <h2>Delete account</h2>
+        <DeleteAccount />
+      </section>
+      <p className="meta"><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></p>
     </main>
   );
 }

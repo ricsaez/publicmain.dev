@@ -12,5 +12,7 @@ export const auth = betterAuth({
     },
   },
   session: { cookieCache: { enabled: true, maxAge: 5 * 60 } },
+  // Deleting the user cascades to their main.md versions, messages and settings.
+  user: { deleteUser: { enabled: true } },
   plugins: [nextCookies()],
 });

@@ -199,3 +199,7 @@ button.link:hover { color: var(--fg); opacity: 1; }
 .setting h2 { font-size: 14px; font-weight: 600; margin: 0 0 12px; }
 .setting p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
 .setting .keyform { padding: 0; border: 0; box-shadow: none; }
+
+button.danger { background: var(--del-fg); border-color: var(--del-fg); color: #fff; }
+.legal { margin-top: 40px; }
+.legal a, .meta a { color: var(--muted); }
